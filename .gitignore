@@ -1,9 +1,29 @@
 .env
 .venv/
 .vscode/
+.idea/
+.local/
+.pytest_cache/
 __pycache__/
 *.local.*
 *.db
 entity_forest_cache/*.pkl
 *.csv
 vec_db_cache/
+abstract_forest_cache/
+entity_forest_cache/
+extracted_data/
+datasets/
+work/
+benchmark/results/
+# datasets/unified/  # 取消注释以允许上传
+# datasets/raw/      # 取消注释以允许上传
+*.log
+.DS_Store
+*.pyc
+*.so
+build/
+TRAG-cuckoofilter/build/
+TRAG-cuckoofilter/build-local/
+bloom_filter_cpp/build/
+lab-1806-vec-db-main/target/

@@ -2,7 +2,7 @@
 # 对比测试：Baseline RAG vs Cuckoo Filter + Abstract RAG
 
 export HF_ENDPOINT=https://hf-mirror.com
-export ARK_API_KEY=af54be7c-7761-4c2b-96fb-369f28fde940
+: "${ARK_API_KEY:?Set ARK_API_KEY before running this script}"
 export BASE_URL=https://ark.cn-beijing.volces.com/api/v3
 export MODEL_NAME=ep-20251221235820-5h6l2
 export TOKENIZERS_PARALLELISM=false
@@ -60,7 +60,7 @@ echo "   只使用向量数据库检索"
 echo ""
 $PYTHON benchmark/run_benchmark.py \
   --dataset ./datasets/processed/dart.json \
-  --vec-db-key medqa \
+  --vec-db-key dart \
   --entities-file-name dart_entities_file \
   --tree-num-max 50 \
   --search-method 0 \
@@ -73,7 +73,7 @@ echo "   使用Cuckoo Filter和Abstract机制（两个chunk对应一个abstract�
 echo ""
 $PYTHON benchmark/run_benchmark.py \
   --dataset ./datasets/processed/dart.json \
-  --vec-db-key medqa \
+  --vec-db-key dart \
   --entities-file-name dart_entities_file \
   --tree-num-max 50 \
   --search-method 7 \

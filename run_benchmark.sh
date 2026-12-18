@@ -1,7 +1,7 @@
 #!/bin/bash
 export PYTHONPATH=/Users/zongyikun/Downloads/CFT-RAG-2025-main
 export HF_ENDPOINT=https://hf-mirror.com
-export OPENAI_API_KEY=sk-busnzngzysfxwzlvyglfezgondkopwjmgqadfvtatrjeauvw
+: "${OPENAI_API_KEY:?Set OPENAI_API_KEY before running this script}"
 export BASE_URL=https://sr-endpoint.horay.ai/v1
 export MODEL_NAME=ge2.5-pro
 

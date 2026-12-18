@@ -12,14 +12,16 @@ load_dotenv()
 
 # example: python main.py --tree-num-max 50 --search-method 2
 parser = argparse.ArgumentParser(description="Parse input arguments for RAG system.")
-parser.add_argument('--vec-db-key', type=str, default="院志", help="The key for the vector database.")
+parser.add_argument('--vec-db-key', type=str, default="", help="The key for the vector database.")
 parser.add_argument('--tree-num-max', type=int, default=50, help="The maximum number of trees to build.")
 parser.add_argument('--entities-file-name', type=str, default="new_entities_file", help="The name of the entities file.")
-parser.add_argument('--search-method', type=int, default=0, choices=[0, 1, 2, 5, 8, 9], 
+parser.add_argument('--search-method', type=int, default=0, choices=[0, 1, 2, 5, 7, 8, 9], 
                     help="The search method to use: 0 for vec-db only (standard RAG), "
                     "1 for BFS, 2 for BloomFilter Search, 5 for improved BloomFilter Search,"
-                    " 8 for ANN-Tree, 9 for ANN-Graph")
+                    " 7 for Bridge-RAG with Cuckoo Filter, 8 for ANN-Tree, 9 for ANN-Graph")
 parser.add_argument('--node-num-max', type=int, default=2000000, help="The maximum number of nodes to build.")
+parser.add_argument('--max-hierarchy-depth', type=int, default=3)
+parser.add_argument('--chunks-per-node', type=int, default=5)
 
 args = parser.parse_args()
 
@@ -31,11 +33,28 @@ node_num_max = args.node_num_max
 
 start_time = time.time()
 
-vec_db = load_vec_db(vec_db_key, "vec_db_cache/")
-print("Load vector db finished")
+if search_method == 7:
+    from benchmark.run_benchmark import BenchmarkRunner
 
-forest, nlp = build.build_forest(tree_num_max, entities_file_name, search_method, node_num_max)
-print("Load forest and nlp finished")
+    runner = BenchmarkRunner(
+        vec_db_key=vec_db_key,
+        tree_num_max=tree_num_max,
+        entities_file_name=entities_file_name,
+        search_method=7,
+        node_num_max=node_num_max,
+        max_hierarchy_depth=args.max_hierarchy_depth,
+        chunks_per_node=args.chunks_per_node,
+    )
+    vec_db = runner.vec_db
+    forest = runner.abstract_forest
+    nlp = runner.nlp
+else:
+    vec_db = load_vec_db(vec_db_key, "vec_db_cache/")
+    print("Load vector db finished")
+    forest, nlp = build.build_forest(
+        tree_num_max, entities_file_name, search_method, node_num_max
+    )
+    print("Load forest and nlp finished")
 
 if search_method in [4, 8]:
     for entity_tree in forest:
@@ -46,8 +65,6 @@ if search_method in [9]:
 
 if search_method in [8, 9]:
     build_ann()
-
-# Cuckoo filter (search_method == 7) removed - using standard RAG now
 
 entities_list = set()
 with open(entities_file_name+".csv", "r", encoding='utf-8') as csvfile:
@@ -69,6 +86,8 @@ stream = rag_complete(
     nlp,
     search_method=search_method,
     debug=True,
+    max_hierarchy_depth=args.max_hierarchy_depth,
+    chunks_per_node=args.chunks_per_node,
 )
 
 start = True

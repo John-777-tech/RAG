@@ -3,7 +3,7 @@
 # 比较Baseline (search_method=0) vs Tree-RAG (search_method=2)
 
 export HF_ENDPOINT=https://hf-mirror.com
-export ARK_API_KEY=af54be7c-7761-4c2b-96fb-369f28fde940
+: "${ARK_API_KEY:?Set ARK_API_KEY before running this script}"
 export BASE_URL=https://ark.cn-beijing.volces.com/api/v3
 export MODEL_NAME=ep-20251221235820-5h6l2
 

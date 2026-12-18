@@ -57,10 +57,22 @@ python benchmark/load_datasets.py --dataset medqa --medqa-dir ./datasets/MedQA
 # 使用MedQA数据集测试（限制10个样本用于快速测试）
 python benchmark/run_benchmark.py \
     --dataset ./datasets/processed/medqa.json \
-    --vec-db-key "test" \
-    --tree-num-max 50 \
-    --search-method 2 \
-    --max-samples 10
+    --vec-db-key medqa \
+    --search-method 7 \
+    --max-hierarchy-depth 1 \
+    --entities-file-name extracted_data/medqa_entities_list \
+    --max-samples 10 \
+    --output ./benchmark/results/medqa_cuckoo_depth1_test.json
+
+python benchmark/run_benchmark.py \
+  --dataset datasets/processed/aalcr_questions.json \
+  --vec-db-key lcr \
+  --entities-file-name extracted_data/aalcr_entities_list \
+  --search-method 7 \
+  --chunks-per-node 5 \
+  --max-hierarchy-depth 2 \
+  --output ./benchmark/results/tjw_aalcr_depth2_100.json \
+  --max-samples 100 
 
 # 使用AESLC数据集测试
 python benchmark/run_benchmark.py \
@@ -112,5 +124,8 @@ python benchmark/run_benchmark.py \
 2. MedQA数据集需要手动下载并放置到指定目录
 3. 如果向量数据库尚未构建，需要先运行 `main.py` 构建索引
 4. 建议先用 `--max-samples` 限制样本数量进行快速测试
+
+
+
 
 

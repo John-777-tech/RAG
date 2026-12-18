@@ -10,9 +10,13 @@ class EntityNode:
     def get_neighbor(self):
         return self.neighbor
 
-    def get_context(self):
+    def get_context(self, allowed_neighbors=None):
 
         ancestors = self.get_neighbor()
+        if allowed_neighbors is not None:
+            ancestors = [node for node in ancestors if node.entity in allowed_neighbors]
+            if not ancestors:
+                return ""
         ancestor_length = len(ancestors)
         context = ""
         if ancestor_length > 0:
